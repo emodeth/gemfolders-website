@@ -46,40 +46,11 @@ export const featuresData = [
   },
 ];
 
+// Prices must match Polar exactly (checked 2026-12-21).
 export const pricingPlans = [
   {
-    name: "Monthly",
-    price: "$5",
-    period: "/ month",
-    description: "Perfect for trying out the extension",
-    features: [
-      "Unlimited Folders",
-      "Unlimited Bookmarks",
-      "Sync Between Devices",
-      "Priority Support",
-      "Cancel Anytime",
-    ],
-    cta: "Subscribe Monthly",
-    popular: false,
-  },
-  {
-    name: "Yearly",
-    price: "$30",
-    period: "/ year",
-    description: "Save 50% compared to monthly",
-    features: [
-      "Unlimited Folders",
-      "Unlimited Bookmarks",
-      "Sync Between Devices",
-      "Priority Support",
-      "7 Days Free Trial",
-    ],
-    cta: "Subscribe Yearly",
-    popular: true,
-  },
-  {
     name: "Lifetime",
-    price: "$50",
+    price: "$29.99",
     period: "one-time",
     description: "Pay once, use forever",
     features: [
@@ -90,6 +61,21 @@ export const pricingPlans = [
       "Lifetime Updates",
     ],
     cta: "Get Lifetime Access",
+    popular: true,
+  },
+  {
+    name: "Monthly",
+    price: "$3.99",
+    period: "/ month",
+    description: "Perfect for trying out the extension",
+    features: [
+      "Unlimited Folders",
+      "Unlimited Bookmarks",
+      "Sync Between Devices",
+      "Priority Support",
+      "Cancel Anytime",
+    ],
+    cta: "Subscribe Monthly",
     popular: false,
   },
 ];
