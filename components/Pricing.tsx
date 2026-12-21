@@ -6,14 +6,12 @@ import PricingHeader from "./PricingHeader";
 import { pricingPlans } from "@/lib/data";
 import { triggerPricingPurchase } from "@/lib/pricing-purchase";
 
-const BILLING_TABS = ["Monthly", "Yearly", "Lifetime"] as const;
+const BILLING_TABS = pricingPlans.map((p) => p.name);
 
 function priceSubtextFor(planName: string): string {
   switch (planName) {
     case "Monthly":
       return "Per month, billed monthly";
-    case "Yearly":
-      return "Per year, billed annually";
     case "Lifetime":
       return "One-time payment, no subscription";
     default:
@@ -23,12 +21,12 @@ function priceSubtextFor(planName: string): string {
 
 function ctaLabelFor(planName: string): string {
   if (planName === "Lifetime") return "Get lifetime access";
-  return "Get started for free";
+  return "Subscribe monthly";
 }
 
 function ctaSubtextFor(planName: string): string {
-  if (planName === "Lifetime") return "One-time payment";
-  return "7-day trial · Cancel anytime";
+  if (planName === "Lifetime") return "One-time payment · Best value";
+  return "Cancel anytime";
 }
 
 const Pricing = () => {
