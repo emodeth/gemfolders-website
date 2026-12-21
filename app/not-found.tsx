@@ -33,7 +33,7 @@ export default function NotFound() {
         </h1>
 
         <p className="text-gray-500 text-lg">
-          The project you are looking for doesn't exist or has been moved. Let's get you back to your workspace.
+          The project you are looking for doesn&apos;t exist or has been moved. Let&apos;s get you back to your workspace.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 w-full justify-center pt-4">

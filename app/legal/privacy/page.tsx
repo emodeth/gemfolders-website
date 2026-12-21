@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
           Privacy Policy
         </h1>
         <p className="text-gray-500 font-medium text-sm">
-          Last updated: November 2026
+          Last updated: December 21, 2026
         </p>
       </div>
 
@@ -79,21 +79,66 @@ export default function PrivacyPolicy() {
             <li className="flex items-start">
               <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
               <span>
-                <span className="font-bold text-black">Analytics:</span> We may use analytics tools to understand usage patterns, ensuring anonymity where possible.
+                <span className="font-bold text-black">Analytics:</span> We use PostHog (EU cloud) for anonymous usage analytics. See &quot;Analytics&quot; below for details.
               </span>
             </li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-black mb-3">5. Updates to the Privacy Policy</h2>
+          <h2 className="text-xl font-bold text-black mb-3">5. Analytics</h2>
+          <p className="text-gray-800 mb-4 text-base">
+            We use PostHog, hosted in the EU, to understand how Gem Folders is used and to spot problems early:
+          </p>
+          <ul className="space-y-2 text-gray-800 text-base">
+            <li className="flex items-start">
+              <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
+              <span>
+                <span className="font-bold text-black">Extension usage events:</span> The extension sends anonymous usage events to PostHog, such as how often features are used and errors like &quot;Gemini layout changed&quot;.
+              </span>
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
+              <span>
+                <span className="font-bold text-black">Install ID:</span> Each installation has a random install ID. If you sign in, that install ID is linked to your account ID (not your email address).
+              </span>
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
+              <span>
+                <span className="font-bold text-black">What we never collect:</span> We never collect your chat content, chat titles, folder names or prompts through analytics.
+              </span>
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
+              <span>
+                <span className="font-bold text-black">Opting out:</span> You can turn analytics off at any time in the extension&apos;s Settings with the &quot;Share anonymous usage data&quot; toggle.
+              </span>
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
+              <span>
+                <span className="font-bold text-black">Website:</span> This website uses cookieless PostHog page analytics. No analytics cookies are set.
+              </span>
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
+              <span>
+                <span className="font-bold text-black">Uninstall survey:</span> The optional survey shown after uninstalling sends only the reason you choose, the extension version, your browser, the number of days since install and whether you wrote a comment. The comment text itself is not sent or stored.
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-black mb-3">6. Updates to the Privacy Policy</h2>
           <p className="text-gray-800 leading-relaxed text-base">
             We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. Any updates will be posted on this page, and we may notify you via email about significant changes.
           </p>
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-black mb-3">6. Contact Us</h2>
+          <h2 className="text-xl font-bold text-black mb-3">7. Contact Us</h2>
           <div className="text-gray-800 leading-relaxed space-y-1 text-base">
             <p>
               If you have any questions about this Privacy Policy, please contact us.
