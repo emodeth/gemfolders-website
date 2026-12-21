@@ -23,6 +23,9 @@
     <img src="https://img.shields.io/chrome-web-store/rating/dnlonnjaceadodcffgillnlkgfoaclfi?style=flat-square&label=Rating" alt="Chrome Web Store Rating" />
   </a>
   <a href="https://chromewebstore.google.com/detail/gemini-folders-bookmarks/dnlonnjaceadodcffgillnlkgfoaclfi">
+    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwww.gemfolders.com%2Fapi%2Fbadge%2Fusers&style=flat-square&label=Users" alt="Chrome Web Store Users" />
+  </a>
+  <a href="https://chromewebstore.google.com/detail/gemini-folders-bookmarks/dnlonnjaceadodcffgillnlkgfoaclfi">
     <img src="https://img.shields.io/chrome-web-store/v/dnlonnjaceadodcffgillnlkgfoaclfi?style=flat-square&label=Version" alt="Chrome Web Store Version" />
   </a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License" />
@@ -32,11 +35,12 @@
 
 Stop losing important threads. Gemfolders is a browser extension that brings structure to your Google Gemini workflow with native folders, instant search, and bookmarks — all directly inside Gemini's sidebar.
 
-## 🛠️ What's New in v2.0.4
+## 🛠️ What's New in v2.0.7
 
-- **Accounts are back:** Sign in with Google or a Magic Link from the Account tab to sync your folders and bookmarks across devices.
-- **Free and Pro plans are back:** Signing in for free doubles your limits, and Pro removes them. Your existing folders and bookmarks are always kept.
-- **Reliability and performance improvements.**
+- **Google sign-in works again** — Signing in with Google no longer fails with "Failed to authenticate with Google".
+- **No stray scrollbar** — The side panel no longer shows a horizontal scrollbar.
+- **Calmer folder button** — The folder button on a chat uses the same neutral color as the bookmark button, and fills in when the chat is in a folder.
+- **Clearer wording** — Taking a chat out of a folder now says "Remove" instead of "Delete". The chat itself is never deleted.
 
 ## ✨ Features
 
@@ -56,7 +60,7 @@ Stop losing important threads. Gemfolders is a browser extension that brings str
 |---|---|---|---|---|
 | Without an account | 5 | 5 | 1 level | — |
 | Free account | 10 | 10 | 2 levels | ✓ |
-| Pro (monthly, yearly or lifetime) | Unlimited | Unlimited | Unlimited | ✓ |
+| Pro (monthly or lifetime) | Unlimited | Unlimited | Unlimited | ✓ |
 
 See current pricing at [gemfolders.com](https://www.gemfolders.com).
 
