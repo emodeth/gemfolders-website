@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { StatusPage } from "@/components/StatusPage";
 import UninstallSurvey from "./UninstallSurvey";
 
 export const metadata: Metadata = {
@@ -10,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function UninstallPage() {
   return (
-    <main className="min-h-screen bg-background flex flex-col items-center justify-center w-full px-6 py-16">
+    <StatusPage>
       <Suspense fallback={null}>
         <UninstallSurvey />
       </Suspense>
-    </main>
+    </StatusPage>
   );
 }
