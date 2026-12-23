@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function UninstallPage() {
   return (
-    <main className="min-h-screen bg-background flex flex-col items-center justify-center w-full px-6 py-16">
+    <main className="min-h-screen bg-background flex flex-col items-center justify-center w-full px-6 py-8">
       <Suspense fallback={null}>
         <UninstallSurvey />
       </Suspense>

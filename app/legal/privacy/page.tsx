@@ -124,7 +124,7 @@ export default function PrivacyPolicy() {
             <li className="flex items-start">
               <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
               <span>
-                <span className="font-bold text-black">Uninstall survey:</span> The optional survey shown after uninstalling sends only the reason you choose, the extension version, your browser, the number of days since install and whether you wrote a comment. The comment text itself is not sent or stored.
+                <span className="font-bold text-black">Uninstall survey:</span> The optional survey shown after uninstalling sends only the reason you choose, the extension version, your browser and the number of days since install.
               </span>
             </li>
           </ul>
