@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { Check } from "lucide-react";
-import icon from "@/app/icon.png";
+import { StatusContent, StatusHeader } from "@/components/StatusPage";
 import { Button } from "@/components/ui/button";
 import { captureEvent } from "@/lib/analytics";
 
@@ -89,16 +88,12 @@ export default function UninstallSurvey() {
   }
 
   return (
-    <div className="flex w-full max-w-[640px] flex-col items-center gap-9 text-center">
-      <div className="flex flex-col items-center gap-3.5">
-        <Image src={icon} alt="Gemfolders" priority sizes="64px" className="h-16 w-16 object-contain" />
-        <h1 id="uninstall-question" className="text-4xl font-bold tracking-tight">
-          Why did you leave?
-        </h1>
-        <p className="text-[17px] text-foreground/75">
-          Tap a reason and you&apos;re done. It&apos;s anonymous.
-        </p>
-      </div>
+    <StatusContent>
+      <StatusHeader
+        titleId="uninstall-question"
+        title="Why did you leave?"
+        text="Tap a reason and you're done. It's anonymous."
+      />
 
       <div
         role="group"
@@ -129,6 +124,6 @@ export default function UninstallSurvey() {
           Reinstall Gemfolders
         </a>
       </p>
-    </div>
+    </StatusContent>
   );
 }
