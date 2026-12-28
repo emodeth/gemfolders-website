@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
           Privacy Policy
         </h1>
         <p className="text-gray-500 font-medium text-sm">
-          Last updated: December 21, 2026
+          Last updated: December 28, 2026
         </p>
       </div>
 
@@ -45,7 +45,7 @@ export default function PrivacyPolicy() {
             <li className="flex items-start">
               <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
               <span>
-                <span className="font-bold text-black">Folders and Bookmarks:</span> If you sign in, the folders and bookmarks you create (including folder names and the titles and links of chats you organize) are synced to your account so you can use them on other devices. If you don&apos;t sign in, this data stays only in your browser. We never collect the content of your Gemini conversations.
+                <span className="font-bold text-black">Folders, Bookmarks and Prompts:</span> If you sign in, the folders and bookmarks you create (including folder names and the titles and links of chats you organize) and the prompts you save are synced to your account so you can use them on other devices. If you don&apos;t sign in, this data stays only in your browser. We never collect the content of your Gemini conversations.
               </span>
             </li>
           </ul>
@@ -73,7 +73,7 @@ export default function PrivacyPolicy() {
             <li className="flex items-start">
               <span className="mr-2 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black"></span>
               <span>
-                <span className="font-bold text-black">Authentication and Storage:</span> We use Supabase to sign you in and to store your account and synced folders and bookmarks.
+                <span className="font-bold text-black">Authentication and Storage:</span> We use Supabase to sign you in and to store your account and synced folders, bookmarks and prompts.
               </span>
             </li>
             <li className="flex items-start">
