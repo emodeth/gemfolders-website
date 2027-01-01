@@ -121,7 +121,7 @@ Install Gemfolders from the [Chrome Web Store](https://chromewebstore.google.com
 - 🏪 **Github Repo:** [gemfolders](https://github.com/emodeth/gemfolders)
 - 🏪 **Chrome Web Store:** [Install Gemfolders](https://chromewebstore.google.com/detail/gemini-folders-bookmarks/dnlonnjaceadodcffgillnlkgfoaclfi)
 - 📺 **Demo Video:** [Watch on YouTube](https://youtu.be/zsiw4Z9-ajI?si=hXfGFZyc7mnl7jCU)
-- 📧 **Contact:** emirhankeskindev@gmail.com
+- 📧 **Contact:** emirhan@gemfolders.com
 - 🔐 **Privacy Policy:** [gemfolders.com/legal/privacy](https://www.gemfolders.com/legal/privacy)
 
 ---

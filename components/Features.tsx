@@ -51,10 +51,10 @@ const ChatRow = ({ name }: { name: string }) => (
 );
 
 const BookmarkRow = ({ name }: { name: string }) => (
-  <div className="flex h-8 items-center gap-2 whitespace-nowrap">
-    <MessageSquareText className="size-3.5 shrink-0 text-neutral-600" />
-    <span className="min-w-0 flex-1 truncate">{name}</span>
-    <Bookmark className="size-3.5 shrink-0 fill-[#ffa000] text-[#ffa000]" />
+  <div className="flex h-7 items-center gap-2 whitespace-nowrap rounded-md bg-[#f2f0f0] pl-2 pr-2">
+    <MessageSquareText className="size-3.5 shrink-0" />
+    <span className="min-w-0 flex-1 truncate font-semibold">{name}</span>
+    <Bookmark className="size-3.5 shrink-0 fill-current" />
   </div>
 );
 

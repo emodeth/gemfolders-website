@@ -1,20 +1,16 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  featureBlockViewport,
-  featureMediaVariants,
-} from "@/lib/feature-motion";
+import { featureMediaVariants } from "@/lib/feature-motion";
 
 const VideoSection = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="demo" className="px-4 pt-12 md:px-6 md:pt-[60px]">
+    <section id="demo" className="px-4 pt-10 md:px-6 md:pt-11">
       <motion.div
         initial="hidden"
-        whileInView="visible"
-        viewport={featureBlockViewport}
+        animate="visible"
         variants={featureMediaVariants(prefersReducedMotion)}
         className="mx-auto aspect-video max-w-[1120px] overflow-hidden rounded-[14px] bg-[#dbe6f4] ring-1 ring-[rgba(15,20,40,0.08)] md:rounded-[20px]"
       >

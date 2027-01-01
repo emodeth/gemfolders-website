@@ -4,7 +4,7 @@ import { useState } from "react";
 import FAQItem from "./FAQItem";
 import { faqs } from "@/lib/data";
 
-const CONTACT_EMAIL = "emirhankeskindev@gmail.com";
+const CONTACT_EMAIL = "emirhan@gemfolders.com";
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
