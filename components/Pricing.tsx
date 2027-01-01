@@ -1,121 +1,172 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import PricingHeader from "./PricingHeader";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { pricingPlans } from "@/lib/data";
 import { triggerPricingPurchase } from "@/lib/pricing-purchase";
 
-const BILLING_TABS = pricingPlans.map((p) => p.name);
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const ROLL_MS = 1500;
 
-function priceSubtextFor(planName: string): string {
-  switch (planName) {
-    case "Monthly":
-      return "Per month, billed monthly";
-    case "Lifetime":
-      return "One-time payment, no subscription";
-    default:
-      return "";
+const COPY: Record<string, { bill: string; cta: string; note: string }> = {
+  Lifetime: {
+    bill: "One-time payment, no subscription",
+    cta: "Get lifetime access",
+    note: "Pay once, yours for good",
+  },
+  Monthly: {
+    bill: "Per month, billed monthly",
+    cta: "Subscribe monthly",
+    note: "Cancel anytime",
+  },
+};
+
+/** Whole dollars of a price like "$29.99". */
+const dollars = (price: string) => Math.floor(Number(price.replace("$", "")));
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const easeInOut = (t: number) =>
+  t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+
+/** Places the two digit wheels for a (possibly fractional) dollar value. */
+function place(wheels: (HTMLSpanElement | null)[], value: number) {
+  const ones = value % 10;
+  const tens = Math.floor(value / 10) + Math.max(0, ones - 9);
+  [tens, ones].forEach((position, w) => {
+    const wheel = wheels[w];
+    if (!wheel) return;
+    [...wheel.children].forEach((digit, d) => {
+      const offset = ((((d - position + 5) % 10) + 10) % 10) - 5;
+      (digit as HTMLElement).style.transform = `translateY(${offset * 100}%)`;
+    });
+  });
+  // The tens wheel closes up when the price drops to one digit.
+  const open = clamp((value - 4) / 6);
+  const first = wheels[0];
+  if (first) {
+    first.style.width = `${0.62 * open}em`;
+    first.style.opacity = String(open);
   }
 }
 
-function ctaLabelFor(planName: string): string {
-  if (planName === "Lifetime") return "Get lifetime access";
-  return "Subscribe monthly";
-}
-
-function ctaSubtextFor(planName: string): string {
-  if (planName === "Lifetime") return "One-time payment · Best value";
-  return "Cancel anytime";
-}
-
 const Pricing = () => {
+  const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const plan = pricingPlans[activeIndex];
+  const copy = COPY[plan.name];
+  const wheels = useRef<(HTMLSpanElement | null)[]>([]);
+  const current = useRef(dollars(pricingPlans[0].price));
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const from = current.current;
+    const to = dollars(plan.price);
+    const start = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      const t = reducedMotion ? 1 : clamp((now - start) / ROLL_MS);
+      current.current = from + (to - from) * easeInOut(t);
+      place(wheels.current, current.current);
+      if (t < 1) frame = requestAnimationFrame(step);
+      else current.current = to;
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [plan.price, reducedMotion]);
+
+  const select = (index: number) => {
+    setActiveIndex(index);
+    tabs.current[index]?.focus();
+  };
 
   return (
-    <section id="pricing" className="py-24 relative overflow-hidden">
-      <div className="container px-6 mx-auto max-w-7xl">
-        <PricingHeader />
-
-        <div className="mx-auto flex max-w-lg flex-col items-center pt-4 text-center">
+    <section id="pricing" className="mx-auto max-w-[1128px] scroll-mt-24 px-5 py-20 md:px-6 md:py-24">
+      <div className="grid gap-4 rounded-[26px] bg-[#ececec] p-3 md:grid-cols-2 md:rounded-[36px] md:p-[22px]">
+        <div className="flex flex-col items-start justify-between gap-10 px-5 py-7">
+          <div>
+            <h2 className="text-[27px] font-medium leading-[1.1] tracking-[-0.045em] md:text-[40px]">
+              Simple pricing
+            </h2>
+            <p className="mt-4 max-w-[40ch] text-pretty text-[17px] text-neutral-600">
+              Choose the plan that fits your workflow. No hidden fees.
+            </p>
+          </div>
           <div
-            className="inline-flex w-fit max-w-full rounded-full border border-neutral-200 bg-white p-0.5"
             role="tablist"
-            aria-label="Billing period"
+            aria-label="Plan"
+            className="inline-flex rounded-3xl bg-[#dcdcdc] p-1"
           >
-            {BILLING_TABS.map((label, index) => {
-              const isActive = index === activeIndex;
+            {pricingPlans.map((p, index) => {
+              const selected = index === activeIndex;
               return (
                 <button
-                  key={label}
+                  key={p.name}
+                  ref={(el) => {
+                    tabs.current[index] = el;
+                  }}
                   type="button"
                   role="tab"
-                  aria-selected={isActive}
-                  id={`pricing-tab-${label}`}
-                  aria-controls={`pricing-panel-${label}`}
-                  onClick={() => setActiveIndex(index)}
-                  className={`relative min-w-0 flex-1 cursor-pointer rounded-md px-2.5 py-1 text-base font-medium tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 sm:px-3 ${
-                    isActive
-                      ? "text-foreground"
-                      : "text-neutral-400 hover:text-neutral-600"
+                  aria-selected={selected}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => select(index)}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                      select((index + 1) % pricingPlans.length);
+                    }
+                  }}
+                  className={`h-[38px] cursor-pointer rounded-[20px] px-[18px] text-sm font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    selected
+                      ? "bg-white text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
+                      : "text-neutral-600"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="pricing-tab-pill"
-                      className="absolute inset-0 rounded-xl border border-neutral-200/80 bg-neutral-100"
-                      transition={{
-                        type: "spring",
-                        stiffness: 500,
-                        damping: 38,
-                      }}
-                    />
-                  )}
-                  <span className="relative z-10 whitespace-nowrap">
-                    {label}
-                  </span>
+                  {p.name}
                 </button>
               );
             })}
           </div>
+        </div>
 
-          <div
-            id={`pricing-panel-${plan.name}`}
-            role="tabpanel"
-            aria-labelledby={`pricing-tab-${plan.name}`}
-            className="mt-6 w-full"
+        <div className="rounded-[18px] bg-white p-[26px] md:rounded-[20px] md:p-[30px]">
+          <span className="sr-only" aria-live="polite">
+            {plan.price}
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-flex text-[64px] font-semibold leading-[1.1] tracking-[-0.045em] tabular-nums md:text-[76px]"
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={plan.name}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+            $
+            {[0, 1].map((w) => (
+              <span
+                key={w}
+                ref={(el) => {
+                  wheels.current[w] = el;
+                }}
+                className="relative block h-[1.1em] w-[.62em] overflow-hidden"
               >
-                <p className=" text-5xl font-medium tracking-tight text-foreground sm:text-6xl">
-                  {plan.price}
-                </p>
-                <p className="mt-4 text-sm text-neutral-600">
-                  {priceSubtextFor(plan.name)}
-                </p>
-
-                <div className="mt-10 flex flex-col items-center">
-                  <button
-                    type="button"
-                    onClick={() => triggerPricingPurchase(plan.name)}
-                    className="flex cursor-pointer items-center rounded-full bg-primary px-4 py-2 text-[15px] font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                {DIGITS.map((d) => (
+                  <b
+                    key={d}
+                    className="absolute inset-0 text-center font-semibold tracking-normal"
                   >
-                    {ctaLabelFor(plan.name)}
-                  </button>
-                  <p className="mt-2 text-xs text-neutral-500">
-                    {ctaSubtextFor(plan.name)}
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                    {d}
+                  </b>
+                ))}
+              </span>
+            ))}
+            .99
+          </span>
+          <p className="text-neutral-600">{copy.bill}</p>
+          <button
+            type="button"
+            onClick={() => triggerPricingPurchase(plan.name)}
+            className="mt-8 flex h-[50px] w-full cursor-pointer items-center justify-center rounded-full bg-primary text-[15px] font-medium text-white transition-colors hover:bg-[#1883fe] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {copy.cta}
+          </button>
+          <p className="mt-3 text-center text-sm text-neutral-600">
+            {copy.note}. Or try Pro free for 7 days from inside the extension.
+          </p>
         </div>
       </div>
     </section>

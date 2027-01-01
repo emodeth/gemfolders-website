@@ -27,7 +27,7 @@ const Navbar = () => {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-6">
-      <div className="pointer-events-auto shadow-xs mx-auto flex w-full max-w-[min(100%,28rem)] items-center justify-between rounded-full bg-white/90 p-1 backdrop-blur-sm dark:bg-neutral-800/90 dark:shadow-2xl dark:shadow-black md:w-fit md:max-w-none md:justify-center">
+      <div className="pointer-events-auto shadow-xs ring-1 ring-black/5 mx-auto flex w-full max-w-[min(100%,28rem)] items-center justify-between rounded-full bg-white/90 p-1 backdrop-blur-sm dark:bg-neutral-800/90 dark:shadow-2xl dark:shadow-black md:w-fit md:max-w-none md:justify-center">
         <Logo />
 
         <ul className="hidden items-center justify-end font-medium md:flex">

@@ -3,20 +3,20 @@ import HeroSection from "@/components/HeroSection";
 import VideoSection from "@/components/VideoSection";
 import Features from "@/components/Features";
 import Pricing from "@/components/Pricing";
-import SocialProofSection from "@/components/SocialProofSection";
+import Reviews from "@/components/Reviews";
 import FAQSection from "@/components/FAQSection";
 import ClosingCtaFooter from "@/components/ClosingCtaFooter";
 
 const Home = () => {
   return (
-    <div className="min-h-screen bg-[#f5f5f5]">
+    <div className="min-h-screen bg-white">
       <Navbar />
       <main>
         <HeroSection />
         <VideoSection />
         <Features />
+        <Reviews />
         <Pricing />
-        <SocialProofSection />
         <FAQSection />
       </main>
       <ClosingCtaFooter />
