@@ -1,7 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Plus } from "lucide-react";
 import {
   heroBodyVariants,
   heroContainerVariants,
@@ -9,64 +9,86 @@ import {
   heroTitleContainerVariants,
   heroTitleLineVariants,
 } from "@/lib/hero-motion";
+import AddToChrome from "./AddToChrome";
 
-const CHROME_STORE_URL =
-  "https://chromewebstore.google.com/detail/gemini-folders-bookmarks/dnlonnjaceadodcffgillnlkgfoaclfi";
+/** A word of the headline on a small white tile, with its icon. */
+const Chip = ({ children }: { children: ReactNode }) => (
+  <span className="mx-[.04em] inline-flex items-center gap-[.16em] whitespace-nowrap rounded-[.2em] bg-white pl-[.16em] pr-[.2em] leading-[1.04] shadow-[0_0_0_1px_#dcdcdc,0_.03em_.06em_rgba(15,20,25,.08)]">
+    {children}
+  </span>
+);
+
+const FolderGlyph = () => (
+  <svg viewBox="0 0 48 40" aria-hidden="true" className="h-[.6em] w-[.72em] shrink-0">
+    <path
+      fill="#07f"
+      d="M3 9a6 6 0 0 1 6-6h9.5c1.900 0 3.600.9 4.700 2.400L25 8h14a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"
+    />
+    <path
+      fill="#fff"
+      fillOpacity=".26"
+      d="M3 16a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v15a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"
+    />
+  </svg>
+);
+
+const BookmarkGlyph = () => (
+  <svg viewBox="4 2 16 20" aria-hidden="true" className="h-[.58em] w-[.46em] shrink-0">
+    <path fill="#ffa000" d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+  </svg>
+);
 
 const HeroSection = () => {
   const prefersReducedMotion = useReducedMotion();
+  const line = heroTitleLineVariants(prefersReducedMotion);
 
   return (
-    <section className="relative overflow-hidden pt-20 md:pt-16 pb-0!">
+    <section id="hero" className="px-4 pt-32 text-center md:px-6 md:pt-40">
       <motion.header
-        className="mx-auto my-20 flex max-w-xl flex-col items-center text-center text-balance md:my-24"
+        className="mx-auto flex max-w-[1120px] flex-col items-center"
         initial="hidden"
         animate="visible"
         variants={heroContainerVariants(prefersReducedMotion)}
       >
         <motion.h1
           variants={heroTitleContainerVariants(prefersReducedMotion)}
-          className="my-2 mb-4 text-4xl font-medium tracking-tight text-foreground sm:text-5xl md:text-[62px] md:leading-[1.09]"
+          aria-label="Organize Gemini with folders and bookmarks that stay put."
+          className="text-[clamp(25px,6.9vw,68px)] font-medium leading-[1.16] tracking-[-0.045em] text-foreground"
         >
-          <motion.span
-            variants={heroTitleLineVariants(prefersReducedMotion)}
-            className="inline-block"
-          >
-            Simple folders
+          <motion.span variants={line} className="inline-block">
+            Organize Gemini with
           </motion.span>
           <br />
-          <motion.span
-            variants={heroTitleLineVariants(prefersReducedMotion)}
-            className="inline-block"
-          >
-            for Gemini chats
+          <motion.span variants={line} className="inline-block">
+            <Chip>
+              <FolderGlyph />
+              folders
+            </Chip>{" "}
+            and{" "}
+            <Chip>
+              <BookmarkGlyph />
+              bookmarks
+            </Chip>
+          </motion.span>
+          <br />
+          <motion.span variants={line} className="inline-block">
+            that stay put.
           </motion.span>
         </motion.h1>
 
         <motion.p
           variants={heroBodyVariants(prefersReducedMotion)}
-          className="max-2w-md px-2 text-[15px] text-neutral-600 md:text-[24px] tracking-tighter "
+          className="mt-4 max-w-[50ch] text-pretty text-[17px] leading-normal text-neutral-600"
         >
-          With Gemfolders your threads never get lost. Built for clarity, right
-          inside your browser.
+          A free Chrome extension. Drag chats into colored folders, bookmark
+          the ones you reopen, and find it all on every computer.
         </motion.p>
 
         <motion.div
           variants={heroCtaVariants(prefersReducedMotion)}
-          className="mt-4 flex flex-col items-center"
+          className="mt-7"
         >
-          <motion.a
-            href={CHROME_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center rounded-full bg-primary px-4 py-2 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
-          >
-            <Plus className="mr-1 size-3 shrink-0 stroke-3" aria-hidden />
-            Add to Chrome
-          </motion.a>
-          <p className="mt-2 block text-xs text-neutral-500">
-            Free · No credit card
-          </p>
+          <AddToChrome />
         </motion.div>
       </motion.header>
     </section>

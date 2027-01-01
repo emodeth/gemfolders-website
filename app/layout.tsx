@@ -11,7 +11,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Gemfolders - A Browser Extension to Manage Gemini Chats",
   description:
-    "Gemfolders is a browser extension that provides a new way to manage your folders for Gemini",
+    "Gemfolders is a free Chrome extension that adds folders, bookmarks, sync and saved prompts to Gemini's sidebar.",
 };
 
 export default function RootLayout({
