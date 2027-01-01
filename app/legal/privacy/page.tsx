@@ -144,7 +144,7 @@ export default function PrivacyPolicy() {
               If you have any questions about this Privacy Policy, please contact us.
             </p>
             <p>
-              Email: emirhankeskindev@gmail.com
+              Email: emirhan@gemfolders.com
             </p>
           </div>
         </section>
