@@ -43,7 +43,7 @@ const HeroSection = () => {
   const line = heroTitleLineVariants(prefersReducedMotion);
 
   return (
-    <section id="hero" className="px-4 pt-32 text-center md:px-6 md:pt-40">
+    <section id="hero" className="px-4 pt-28 text-center md:px-6 md:pt-32">
       <motion.header
         className="mx-auto flex max-w-[1120px] flex-col items-center"
         initial="hidden"

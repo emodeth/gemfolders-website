@@ -156,7 +156,7 @@ const Pricing = () => {
             ))}
             .99
           </span>
-          <p className="text-neutral-600">{copy.bill}</p>
+          <p className="min-h-12 text-neutral-600 sm:min-h-0">{copy.bill}</p>
           <button
             type="button"
             onClick={() => triggerPricingPurchase(plan.name)}
@@ -165,7 +165,10 @@ const Pricing = () => {
             {copy.cta}
           </button>
           <p className="mt-3 text-center text-sm text-neutral-600">
-            {copy.note}. Or try Pro free for 7 days from inside the extension.
+            <span className="block">{copy.note}</span>
+            <span className="block">
+              Or try Pro free for 7 days from inside the extension.
+            </span>
           </p>
         </div>
       </div>
