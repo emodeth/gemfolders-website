@@ -1,49 +1,7 @@
-import React from "react";
-
 export const navLinks = [
   { label: "Features", href: "#features" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
-];
-
-export const featuresData = [
-  {
-    title: "Organize your Chats",
-    description:
-      "Create folders and sub-folders to keep your chats structured. Drag and drop conversations to organize them exactly how you want. Sync your structure across all your devices seamlessly.",
-    mediaSrc: "/videos/gemfolders_video_organize.mp4",
-    mediaType: "video" as const,
-    mediaPosition: "top" as const,
-    alt: "Organize Chats",
-    reversed: true,
-    checklist: [
-      "Drag & Drop simplicity",
-      "Nested sub-folders",
-      "Cross-device sync",
-    ],
-  },
-  {
-    title: "Bookmark Important Items",
-    description:
-      "Save specific messages or entire chats with a single click. Build your personal library of prompts and responses for quick access whenever you need them.",
-    mediaSrc: "/videos/gemfolders_video_bookmark.mp4",
-    mediaType: "video" as const,
-    mediaFit: "contain" as const,
-    alt: "Bookmark Important Items",
-    reversed: false,
-    tags: ["Quick Access", "Searchable", "Tags"],
-  },
-  {
-    title: "Native Sidebar Integration",
-    description:
-      "Manage everything directly from Gemini's sidebar. Our extension blends perfectly with the native interface, giving you powerful tools without breaking your flow.",
-    mediaSrc: "/videos/gemfolders_video_native.mp4",
-    mediaType: "video" as const,
-    alt: "Native Sidebar Integration",
-    reversed: true,
-    ctaLink: "https://www.youtube.com/watch?v=zsiw4Z9-ajI",
-    ctaText: "View how it works",
-  },
 ];
 
 // Prices must match Polar exactly (checked 2026-12-21).
@@ -81,10 +39,6 @@ export const pricingPlans = [
 ];
 
 export const socialProof = {
-  title: "Loved by Gemini users",
-  subtitle:
-    "Folders and bookmarks that actually stick with your workflow—not another tab to babysit.",
-  statDetail: "Used from students to teams who live in Gemini",
   testimonials: [
     {
       quote:
